@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context Capsule</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup-body">
+  <header class="popup-header">
+    <div class="popup-logo">⬡</div>
+    <div>
+      <h1>Context Capsule</h1>
+      <p class="popup-subtitle">Your AI memory layer</p>
+    </div>
+  </header>
+
+  <section class="popup-section">
+    <div class="section-label-row">
+      <label for="master-context">Master Context</label>
+      <div class="section-actions">
+        <button type="button" id="compress-master" class="btn-text" title="AI-compress to injection size">Compress</button>
+        <button type="button" id="clear-master" class="btn-text" title="Clear master context">Clear</button>
+      </div>
+    </div>
+    <div class="master-toolbar">
+      <input type="file" id="master-file-input" accept=".md" hidden />
+      <button type="button" id="upload-master" class="btn-text">Upload .md</button>
+    </div>
+    <textarea
+      id="master-context"
+      rows="6"
+      placeholder="Paste your full notes here, then click Compress. Only the compressed version (~250 tokens) is injected."
+      spellcheck="true"
+    ></textarea>
+    <p id="master-meta" class="field-hint">Draft: ~0 tokens · Injection: ~0 / 250 tokens</p>
+    <p class="field-hint">Full notes are saved as draft. Click <strong>Compress</strong> before injecting.</p>
+  </section>
+
+  <section class="popup-section">
+    <div class="section-label-row">
+      <label>Session Context</label>
+      <button type="button" id="clear-session" class="btn-text" title="Clear session context">Clear</button>
+    </div>
+    <div id="session-context" class="session-display empty">No session saved yet.</div>
+    <p id="session-meta" class="field-hint"></p>
+    <p id="capsule-meta" class="field-hint"></p>
+  </section>
+
+  <section class="popup-actions">
+    <button type="button" id="save-session" class="btn-primary">
+      <span id="save-label">Save Session</span>
+    </button>
+  </section>
+
+  <div id="status-bar" class="status-bar" role="status" aria-live="polite"></div>
+
+  <footer class="popup-footer">
+    Works on Claude.ai &amp; ChatGPT · All processing runs locally
+  </footer>
+
+  <script src="tokens.js" type="module"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
